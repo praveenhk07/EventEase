@@ -19,8 +19,9 @@
 }
 
 body{
-    background:#111827; /* dark theme matching contact.php */
+    background:#111827;
     color:#e5e7eb;
+    font-size:20px; /* increased overall text */
 }
 
 /* ===== HEADER ===== */
@@ -28,22 +29,20 @@ header{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:18px 60px;
-    background:#0f172a; /* dark header background */
+    padding:22px 60px;
+    background:#0f172a;
     border-bottom:1px solid #1f2937;
 }
 
-/* Logo container */
 .logo-container img{
-    height:65px;     /* Increased logo size */
-    width:auto;
+    height:75px;
 }
-/* Navigation */
+
 nav a{
     color:#cbd5e1;
     text-decoration:none;
-    margin-left:25px;
-    font-size:14px;
+    margin-left:30px;
+    font-size:18px; /* increased */
     transition:0.3s;
 }
 
@@ -54,15 +53,9 @@ nav a:hover{
 .login-btn{
     background:#3b82f6;
     color:#fff !important;
-    padding:8px 18px;
+    padding:10px 20px;
     border-radius:6px;
     font-weight:500;
-    transition:0.3s;
-}
-
-.login-btn:hover{
-    background:#2563eb;
-    transform:scale(1.05);
 }
 
 /* ===== SECTION ===== */
@@ -73,14 +66,14 @@ nav a:hover{
 }
 
 .section h2{
-    font-size:32px;
+    font-size:42px; /* increased */
     margin-bottom:25px;
     color:#3b82f6;
 }
 
 .section p{
-    color:#e5e7eb;
-    line-height:1.9;
+    font-size:23px; /* increased */
+    line-height:2;
     margin-bottom:20px;
 }
 
@@ -94,27 +87,30 @@ nav a:hover{
 
 .card{
     background: rgba(255,255,255,0.08);
-    padding:35px;
+    padding:40px;
     border-radius:15px;
     backdrop-filter: blur(15px);
     box-shadow:0 8px 32px rgba(0,0,0,0.3);
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-8px);
-    background: rgba(255,255,255,0.15);
 }
 
 .card h3{
+    font-size:26px; /* increased */
     margin-bottom:15px;
     color:#3b82f6;
+}
+
+.card p{
+    font-size:21px;
 }
 
 /* ===== Team ===== */
 .team-section{
     padding:80px 40px;
     text-align:center;
+}
+
+.team-section h2{
+    font-size:40px;
 }
 
 .team-container{
@@ -126,33 +122,26 @@ nav a:hover{
 
 .team-card{
     background: rgba(255,255,255,0.08);
-    padding:20px;
+    padding:25px;
     border-radius:15px;
     backdrop-filter: blur(15px);
     box-shadow:0 8px 32px rgba(0,0,0,0.3);
-    transition:0.3s;
-}
-
-.team-card:hover{
-    transform:translateY(-8px);
-    background: rgba(255,255,255,0.15);
 }
 
 .team-card img{
     width:100%;
-    height:240px;
+    height:260px;
     object-fit:cover;
     border-radius:12px;
     margin-bottom:15px;
 }
 
 .team-card h4{
-    margin-bottom:5px;
+    font-size:22px;
 }
 
 .team-card span{
-    color:#d1d5db;
-    font-size:14px;
+    font-size:18px;
 }
 
 /* ===== Address Section ===== */
@@ -165,24 +154,21 @@ nav a:hover{
     max-width:800px;
     margin:auto;
     background: rgba(255,255,255,0.08);
-    padding:40px;
+    padding:45px;
     border-radius:15px;
     backdrop-filter: blur(15px);
     box-shadow:0 8px 32px rgba(0,0,0,0.3);
 }
 
 .address-box h2{
+    font-size:34px;
     color:#3b82f6;
     margin-bottom:20px;
-    display:inline-block;
-    border-bottom:2px solid #3b82f6;
-    padding-bottom:6px;
 }
 
 .address-box p{
-    line-height:1.9;
-    color:#e5e7eb;
-    margin-top:15px;
+    font-size:20px;
+    line-height:2;
 }
 
 /* ===== Footer ===== */
@@ -190,12 +176,11 @@ footer{
     margin-top:40px;
     background:#0f172a;
     text-align:center;
-    padding:15px;
-    font-size:12px;
+    padding:18px;
+    font-size:16px;
     color:#9ca3af;
 }
 
-/* Responsive */
 @media(max-width:900px){
     .grid{
         grid-template-columns:1fr;

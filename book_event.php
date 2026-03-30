@@ -1,5 +1,4 @@
 <?php
-// book_event.php
 session_start();
 require "db_connect.php";
 
@@ -7,9 +6,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $eventType = $_POST['event_type'];
     $eventDate = $_POST['event_date'];
-    $startTime = $_POST['start_time'];
-    $endTime = $_POST['end_time'];
+
+    // Time values
+    $startHour = $_POST['start_hour'];
+    $startMin = $_POST['start_min'];
+    $startAmpm = $_POST['start_ampm'];
+
+    $endHour = $_POST['end_hour'];
+    $endMin = $_POST['end_min'];
+    $endAmpm = $_POST['end_ampm'];
+
     $location = $_POST['location'];
+    $hallName = $_POST['hall_name'];
     $guests = $_POST['guests'];
     $budget = $_POST['budget'];
     $requirements = $_POST['requirements'];
@@ -20,17 +28,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $userEmail = $_SESSION['username'];
 
     $stmt = $conn->prepare("INSERT INTO booked_events 
-        (user_id, event_type, event_date, start_time, end_time, location, guests, budget, requirements, catering, decoration, message)
-        VALUES ((SELECT id FROM users WHERE username = ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        (user_id, event_type, event_date, 
+        start_hour, start_min, start_ampm, 
+        end_hour, end_min, end_ampm, 
+        location, hall_name, guests, budget, requirements, catering, decoration, message)
+        
+        VALUES (
+        (SELECT id FROM users WHERE username = ?), 
+        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-    $stmt->bind_param("ssssssiddsss", 
-        $userEmail, $eventType, $eventDate, $startTime, $endTime, 
-        $location, $guests, $budget, $requirements, 
-        $catering, $decoration, $message
+    if (!$stmt) {
+        die("SQL Error: " . $conn->error);
+    }
+
+    $stmt->bind_param("ssiiiiisssiidssss", 
+        $userEmail, 
+        $eventType, 
+        $eventDate, 
+        
+        $startHour,
+        $startMin,
+        $startAmpm,
+        
+        $endHour,
+        $endMin,
+        $endAmpm,
+        
+        $location, 
+        $hallName, 
+        $guests, 
+        $budget, 
+        $requirements, 
+        $catering, 
+        $decoration, 
+        $message
     );
 
     if ($stmt->execute()) {
-        $success = "Your event request has been submitted successfully!";
+        $success = "🎉 Your event request has been submitted successfully!";
     } else {
         $error = "Error: " . $stmt->error;
     }
@@ -44,151 +79,122 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
 <meta charset="UTF-8">
 <title>Book Event - EventEase</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
 body{
     font-family:'Segoe UI',sans-serif;
-    background:#111827;
+    background:linear-gradient(135deg,#0f172a,#020617);
     color:white;
+    font-size:20px;
 }
 
-/* ===== NAVBAR (Same as Index) ===== */
+/* HEADER */
 header{
     background:#0f172a;
-    padding:18px 50px;
+    padding:20px 60px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    border-bottom:1px solid #1f2937;
 }
-
-.logo-container img{
-    height:65px;
-}
+.logo-container img{ height:70px; }
 
 nav a{
     color:white;
     text-decoration:none;
-    margin:0 15px;
-    font-weight:500;
-    transition:0.3s;
+    margin:0 20px;
+    font-size:20px;
 }
-
-nav a:hover{
-    color:#3b82f6;
-}
-
 .logout-btn{
     background:#ef4444;
-    padding:8px 18px;
-    border-radius:25px;
-    color:white !important;
-    font-weight:600;
+    padding:12px 24px;
+    border-radius:30px;
 }
 
-/* ===== HERO ===== */
-.hero{
-    padding:70px 20px;
+/* MAIN */
+.container{
+    max-width:1300px;
+    margin:60px auto;
+    padding:40px;
+}
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border-radius:30px;
+    padding:60px;
+}
+.card h2{
+    font-size:42px;
+    margin-bottom:40px;
     text-align:center;
 }
 
-.hero h1{
-    font-size:40px;
-    margin-bottom:10px;
-}
-
-.hero p{
-    color:#cbd5e1;
-}
-
-/* ===== FORM SECTION ===== */
-.form-section{
-    max-width:800px;
-    margin:40px auto;
-    background:#1f2937;
-    padding:40px;
-    border-radius:20px;
-    border:1px solid #2d3748;
-}
-
-.booking-form{
-    display:grid;
-    gap:20px;
-}
-
-.booking-form label{
-    font-weight:600;
-    color:#e5e7eb;
-}
-
-.booking-form input,
-.booking-form select,
-.booking-form textarea{
-    padding:12px;
-    border-radius:10px;
-    border:1px solid #374151;
-    background:#111827;
-    color:white;
-}
-
-.booking-form input:focus,
-.booking-form select:focus,
-.booking-form textarea:focus{
-    outline:none;
-    border-color:#3b82f6;
-}
-
-.time-grid{
+.grid{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:20px;
+    gap:40px;
+}
+.full{ grid-column:1/3; }
+
+label{
+    font-size:22px;
+    margin-bottom:10px;
+    display:block;
 }
 
-/* Submit Button */
-.btn-submit{
-    background:#3b82f6;
-    color:white;
-    padding:14px;
-    border:none;
-    border-radius:30px;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.btn-submit:hover{
-    background:#2563eb;
-    transform:translateY(-2px);
-}
-
-/* Success Message */
-.success-message{
-    background:#065f46;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:20px;
-    text-align:center;
-}
-
-.error-message{
-    background:#7f1d1d;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:20px;
-    text-align:center;
-}
-
-/* ===== FOOTER ===== */
-footer{
-    background:#0f172a;
-    text-align:center;
+input, select, textarea{
+    width:100%;
     padding:18px;
-    font-size:14px;
-    margin-top:50px;
-    border-top:1px solid #1f2937;
+    border-radius:14px;
+    border:1px solid #334155;
+    background:#020617;
+    color:white;
+    font-size:20px;
+}
+
+/* TIME GRID FIX */
+.time-select{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+}
+
+textarea{ min-height:150px; }
+
+.btn{
+    margin-top:40px;
+    width:100%;
+    padding:20px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+    color:white;
+    font-size:24px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.success{
+    background:#065f46;
+    padding:18px;
+    margin-bottom:25px;
+    border-radius:12px;
+    text-align:center;
+}
+.error{
+    background:#7f1d1d;
+    padding:18px;
+    margin-bottom:25px;
+    border-radius:12px;
+    text-align:center;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    font-size:18px;
     color:#9ca3af;
 }
 </style>
@@ -196,9 +202,10 @@ footer{
 
 <body>
 
+<!-- HEADER -->
 <header>
     <div class="logo-container">
-        <img src="images/logo.png" alt="EventEase Logo">
+        <img src="images/logo.png">
     </div>
     <nav>
         <a href="welcome.php">Dashboard</a>
@@ -206,83 +213,122 @@ footer{
     </nav>
 </header>
 
-<section class="hero">
-    <h1>Book Your Event 🎉</h1>
-    <p>Provide complete details to help us organize your event perfectly.</p>
-</section>
-
-<section class="form-section">
+<div class="container">
+<div class="card">
+<h2>🎉 Book Your Event</h2>
 
 <?php if (!empty($success)): ?>
-    <div class="success-message"><?php echo $success; ?></div>
+<div class="success"><?php echo $success; ?></div>
 <?php endif; ?>
 
 <?php if (!empty($error)): ?>
-    <div class="error-message"><?php echo $error; ?></div>
+<div class="error"><?php echo $error; ?></div>
 <?php endif; ?>
 
-<form method="POST" class="booking-form">
+<form method="POST">
 
+<div class="grid">
+
+<div>
 <label>Event Type</label>
 <select name="event_type" required>
-    <option value="">-- Select Event --</option>
-    <option value="College Event">College Event</option>
-    <option value="Family Event">Family Event</option>
-    <option value="Birthday Party">Birthday Party</option>
-    <option value="Wedding">Wedding</option>
-    <option value="Seminar/Conference">Seminar / Conference</option>
+<option>Wedding</option>
+<option>Birthday</option>
+<option>College Event</option>
+<option>Conference</option>
 </select>
+</div>
 
+<div>
 <label>Event Date</label>
 <input type="date" name="event_date" required>
+</div>
 
-<div class="time-grid">
 <div>
 <label>Start Time</label>
-<input type="time" name="start_time" required>
+<div class="time-select">
+<select name="start_hour"><?php for($i=1;$i<=12;$i++) echo "<option>$i</option>"; ?></select>
+<select name="start_min">
+<option>00</option><option>15</option><option>30</option><option>45</option>
+</select>
+<select name="start_ampm">
+<option>AM</option><option>PM</option>
+</select>
 </div>
+</div>
+
 <div>
 <label>End Time</label>
-<input type="time" name="end_time" required>
+<div class="time-select">
+<select name="end_hour"><?php for($i=1;$i<=12;$i++) echo "<option>$i</option>"; ?></select>
+<select name="end_min">
+<option>00</option><option>15</option><option>30</option><option>45</option>
+</select>
+<select name="end_ampm">
+<option>AM</option><option>PM</option>
+</select>
 </div>
 </div>
 
+<div class="full">
 <label>Event Location</label>
 <input type="text" name="location" required>
+</div>
 
-<label>Number of Attendees</label>
-<input type="number" name="guests" required>
+<div class="full">
+<label>Party Hall Name / Link</label>
+<input type="text" name="hall_name">
+</div>
 
-<label>Estimated Budget (₹)</label>
-<input type="number" name="budget" required>
+<div>
+<label>Guests</label>
+<input type="number" name="guests">
+</div>
 
+<div>
+<label>Budget (₹)</label>
+<input type="number" name="budget">
+</div>
+
+<div>
+<label>Catering</label>
+<select name="catering">
+<option>Yes</option>
+<option>No</option>
+</select>
+</div>
+
+<div>
+<label>Decoration</label>
+<select name="decoration">
+<option>Classic</option>
+<option>Modern</option>
+<option>Traditional</option>
+<option>Custom</option>
+</select>
+</div>
+
+<div class="full">
 <label>Special Requirements</label>
 <textarea name="requirements"></textarea>
+</div>
 
-<label>Catering Required?</label>
-<select name="catering">
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-</select>
-
-<label>Decoration Theme</label>
-<select name="decoration">
-    <option value="Classic">Classic</option>
-    <option value="Modern">Modern</option>
-    <option value="Traditional">Traditional</option>
-    <option value="Custom">Custom</option>
-</select>
-
+<div class="full">
 <label>Additional Notes</label>
 <textarea name="message"></textarea>
+</div>
 
-<button type="submit" class="btn-submit">Submit Booking</button>
+</div>
+
+<button class="btn">🚀 Submit Booking</button>
 
 </form>
-</section>
+</div>
+</div>
 
+<!-- FOOTER -->
 <footer>
-    © <?php echo date("Y"); ?> EventEase. All Rights Reserved.
+© <?php echo date("Y"); ?> EventEase | All Rights Reserved
 </footer>
 
 </body>

@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-/* Example dynamic name (if stored in session) */
 $username = isset($_SESSION['username']) ? $_SESSION['username'] : "User";
 ?>
 
@@ -12,189 +11,146 @@ $username = isset($_SESSION['username']) ? $_SESSION['username'] : "User";
 <title>EventEase - Dashboard</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
 
 body{
-    font-family:'Segoe UI',sans-serif;
+    font-family:'Poppins',sans-serif;
     background:#111827;
     color:white;
 }
 
-/* ===== NAVBAR ===== */
+/* NAVBAR */
 header{
     background:#0f172a;
-    padding:18px 50px;
+    padding:20px 60px;
     display:flex;
     justify-content:space-between;
     align-items:center;
     border-bottom:1px solid #1f2937;
 }
 
-.logo-container img{
-    height:65px;
-    width:auto;
-}
+.logo-container img{height:70px;}
 
 nav a{
-    color:white;
+    color:#cbd5e1;
     text-decoration:none;
-    margin:0 15px;
-    font-weight:500;
-    transition:0.3s ease;
+    margin:0 18px;
+    font-size:16px;
+    transition:0.3s;
 }
 
-nav a:hover{
-    color:#3b82f6;
-}
+nav a:hover{color:#3b82f6;}
 
 .logout-btn{
     background:#ef4444;
-    padding:8px 18px;
+    padding:10px 20px;
     border-radius:25px;
-    color:white !important;
-    font-weight:600;
+    font-size:14px;
 }
 
-.logout-btn:hover{
-    background:#dc2626;
-    transform:scale(1.05);
-}
-
-/* ===== DASHBOARD ===== */
+/* DASHBOARD */
 .dashboard{
-    padding:80px 40px;
+    padding:100px 40px;
     text-align:center;
 }
 
 .dashboard h1{
-    font-size:42px;
+    font-size:48px;
     margin-bottom:10px;
 }
 
-.dashboard span{
-    color:#3b82f6;
-}
+.dashboard span{color:#3b82f6;}
 
 .dashboard p{
-    color:#cbd5e1;
-    margin-bottom:50px;
+    color:#9ca3af;
+    font-size:18px;
+    margin-bottom:60px;
 }
 
-/* ===== STATS ===== */
-.stats{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    flex-wrap:wrap;
-    margin-bottom:70px;
-}
-
-.stat-box{
-    background:#1f2937;
-    padding:30px 40px;
-    border-radius:18px;
-    width:220px;
-    border:1px solid #2d3748;
-}
-
-.stat-box h2{
-    font-size:28px;
-    color:#3b82f6;
-}
-
-.stat-box p{
-    font-size:14px;
-    color:#cbd5e1;
-    margin-top:8px;
-}
-
-/* ===== CARDS ===== */
+/* CARDS */
 .dashboard-cards{
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:40px;
+    gap:45px;
 }
 
 .dash-card{
-    background:#1f2937;
+    background:linear-gradient(145deg,#1f2937,#111827);
     width:300px;
-    padding:40px 30px;
+    padding:40px 25px;
     border-radius:20px;
     border:1px solid #2d3748;
-    transition:0.4s ease;
+    transition:0.35s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.dash-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(59,130,246,0.15),transparent);
+    opacity:0;
+    transition:0.4s;
+    pointer-events:none;
+}
+
+.dash-card:hover::before{opacity:1;}
+
+.dash-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
 }
 
 .dash-card i{
-    font-size:45px;
+    font-size:48px;
     color:#3b82f6;
     margin-bottom:20px;
 }
 
 .dash-card h3{
+    font-size:22px;
     margin-bottom:10px;
 }
 
 .dash-card p{
-    font-size:14px;
+    font-size:15px;
     color:#cbd5e1;
     margin-bottom:20px;
 }
 
 .dash-card a{
     text-decoration:none;
-    background:#3b82f6;
-    padding:10px 20px;
+    background:linear-gradient(90deg,#3b82f6,#2563eb);
+    padding:10px 22px;
     border-radius:25px;
     color:white;
     font-weight:600;
+    font-size:14px;
     display:inline-block;
+    transition:0.3s;
 }
 
 .dash-card a:hover{
-    background:#2563eb;
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(59,130,246,0.4);
 }
 
-.dash-card:hover{
-    transform:translateY(-10px);
-    background:#273549;
-    box-shadow:0 20px 40px rgba(0,0,0,0.4);
-}
-
-/* ===== INFO SECTION ===== */
-.info-section{
-    margin-top:80px;
-    max-width:800px;
-    margin-left:auto;
-    margin-right:auto;
-    color:#cbd5e1;
-    line-height:1.7;
-}
-
-/* ===== FOOTER ===== */
+/* FOOTER */
 footer{
     background:#0f172a;
     text-align:center;
     padding:18px;
-    font-size:14px;
     margin-top:80px;
-    border-top:1px solid #1f2937;
     color:#9ca3af;
-}
-
-@media(max-width:768px){
-    header{
-        flex-direction:column;
-    }
-    nav{
-        margin-top:10px;
-    }
+    font-size:14px;
 }
 </style>
 </head>
@@ -203,11 +159,11 @@ footer{
 
 <header>
     <div class="logo-container">
-        <img src="images/logo.png" alt="EventEase Logo">
+        <img src="images/logo.png">
     </div>
 
     <nav>
-        <a href="index.php">Home</a>
+       
         <a href="services.php">Events</a>
         <a href="upcoming_events.php">Live Events</a>
         <a href="contact.php">Contact</a>
@@ -217,44 +173,38 @@ footer{
 
 <section class="dashboard">
     <h1>Welcome, <span><?php echo $username; ?></span> 👋</h1>
-    <p>Your central hub to manage and explore events with EventEase.</p>
+    <p>Your central hub to manage and explore events.</p>
 
-    <!-- Stats Section -->
-    <
-    <!-- Dashboard Cards -->
     <div class="dashboard-cards">
 
         <div class="dash-card">
             <i class="fas fa-calendar-plus"></i>
             <h3>Book New Event</h3>
-            <p>Create and customize your new event booking easily.</p>
+            <p>Create and customize your event booking.</p>
             <a href="book_event.php">Book Now</a>
         </div>
 
         <div class="dash-card">
             <i class="fas fa-list"></i>
             <h3>My Bookings</h3>
-            <p>View and manage your registered events.</p>
+            <p>View your registered events.</p>
             <a href="my_bookings.php">View</a>
         </div>
 
         <div class="dash-card">
             <i class="fas fa-star"></i>
             <h3>Upcoming Events</h3>
-            <p>Check out the latest live and trending events.</p>
+            <p>Check latest and trending events.</p>
             <a href="upcoming_events.php">Explore</a>
         </div>
 
-    </div>
+        <div class="dash-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Nearby Event Halls</h3>
+            <p>Find halls near your location instantly.</p>
+            <a href="#" onclick="openNearbyHalls(); return false;">Find Now</a>
+        </div>
 
-    <!-- Professional Info -->
-    <div class="info-section">
-        <h2 style="margin-bottom:15px;">Why Use EventEase Dashboard?</h2>
-        <p>
-            The EventEase dashboard provides a seamless experience for managing all your event activities.
-            From booking new events to tracking your previous celebrations, everything is organized in one place.
-            Our platform ensures transparency, ease of access, and professional event coordination.
-        </p>
     </div>
 
 </section>
@@ -262,6 +212,19 @@ footer{
 <footer>
     © <?php echo date("Y"); ?> EventEase. All Rights Reserved.
 </footer>
+
+<script>
+function openNearbyHalls(){
+    navigator.geolocation.getCurrentPosition(function(position){
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+        let url = `https://www.google.com/maps/search/party+halls/@${lat},${lon},15z`;
+        window.open(url, "_blank");
+    }, function(){
+        alert("Please allow location access");
+    });
+}
+</script>
 
 </body>
 </html>

@@ -3,11 +3,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>EventEase</title>
+
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -23,7 +24,7 @@ body{
 /* ===== NAVBAR ===== */
 header{
     background:#0f172a;
-    padding:18px 50px;
+    padding:20px 60px;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -31,16 +32,16 @@ header{
 }
 
 .logo-container img{
-    height:65px;
-    width:auto;
+    height:70px;
 }
 
 nav a{
     color:white;
     text-decoration:none;
-    margin:0 15px;
-    font-weight:500;
-    transition:0.3s ease;
+    margin:0 18px;
+    font-size:21px;
+    font-weight:600;
+    transition:0.3s;
 }
 
 nav a:hover{
@@ -49,56 +50,90 @@ nav a:hover{
 
 .login-btn{
     background:#3b82f6;
-    padding:8px 18px;
-    border-radius:25px;
-    color:white !important;
-    font-weight:600;
+    padding:10px 24px;
+    border-radius:30px;
 }
 
-.login-btn:hover{
-    background:#2563eb;
-    transform:scale(1.05);
-}
-
-/* ===== HERO ===== */
+/* ===== HERO SECTION (FIXED) ===== */
 .hero{
-    background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
-    url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30');
+    background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30');
     background-size:cover;
     background-position:center;
-    height:90vh;
+    height:95vh;
     display:flex;
     align-items:center;
     justify-content:center;
     text-align:center;
-    padding:20px;
+    padding:40px 20px;
 }
 
+.hero-content{
+    max-width:750px;
+}
+
+/* MAIN TITLE */
 .hero-content h1{
-    font-size:55px;
+    font-size:72px;
+    font-weight:900;
     margin-bottom:15px;
 }
 
-.hero-content p{
-    font-size:20px;
-    margin-bottom:30px;
-    color:#d1d5db;
+/* SUBHEADING */
+.hero-content h2{
+    font-size:28px;
+    color:#3b82f6;
+    margin-bottom:25px;
 }
 
+/* DESCRIPTION */
+.hero-content p{
+    font-size:29px;
+    color:#d1d5db;
+    line-height:1.8;
+    margin-bottom:100px;   /* 🔥 increased space */
+}
+
+/* BUTTON CONTAINER */
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:30px; /* 🔥 pushes buttons further down */
+}
+
+/* BUTTONS */
 .btn{
+    padding:20px 40px;
+    border-radius:40px;
+    font-size:21px;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+/* PRIMARY */
+.primary{
     background:#3b82f6;
     color:white;
-    padding:12px 28px;
-    margin:10px;
-    border-radius:30px;
-    text-decoration:none;
-    font-weight:600;
-    transition:0.3s ease;
 }
 
-.btn:hover{
+.primary:hover{
     background:#2563eb;
-    transform:translateY(-3px);
+    transform:translateY(-4px);
+}
+
+/* SECONDARY */
+.secondary{
+    border:2px solid #3b82f6;
+    color:#3b82f6;
+}
+
+.secondary:hover{
+    background:#3b82f6;
+    color:white;
+    transform:translateY(-4px);
 }
 
 /* ===== CATEGORIES ===== */
@@ -110,17 +145,6 @@ nav a:hover{
 .categories h2{
     font-size:36px;
     margin-bottom:70px;
-    position:relative;
-}
-
-.categories h2::after{
-    content:'';
-    width:80px;
-    height:4px;
-    background:#3b82f6;
-    display:block;
-    margin:15px auto 0;
-    border-radius:2px;
 }
 
 .card-container{
@@ -133,10 +157,10 @@ nav a:hover{
 .category-card{
     background:#1f2937;
     width:280px;
-    padding:40px 25px;
+    padding:50px 35px;
     border-radius:20px;
-    transition:0.4s ease;
     border:1px solid #2d3748;
+    transition:0.3s;
 }
 
 .category-card i{
@@ -145,32 +169,14 @@ nav a:hover{
     margin-bottom:20px;
 }
 
-.category-card h3{
-    margin-bottom:15px;
-    font-size:20px;
-}
-
-.category-card p{
-    font-size:14px;
-    color:#cbd5e1;
-    line-height:1.6;
-}
-
 .category-card:hover{
-    transform:translateY(-12px);
-    background:#273549;
-    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    transform:translateY(-10px);
 }
 
 /* ===== FEATURES ===== */
 .features{
     padding:100px 40px;
     text-align:center;
-}
-
-.features h2{
-    font-size:32px;
-    margin-bottom:60px;
 }
 
 .feature-grid{
@@ -185,53 +191,41 @@ nav a:hover{
     width:260px;
     padding:30px;
     border-radius:18px;
-    transition:0.4s ease;
     border:1px solid #2d3748;
 }
 
 .feature-card i{
     font-size:36px;
-    margin-bottom:15px;
     color:#3b82f6;
-}
-
-.feature-card h4{
     margin-bottom:10px;
-}
-
-.feature-card p{
-    font-size:14px;
-    color:#cbd5e1;
-}
-
-.feature-card:hover{
-    transform:translateY(-10px);
-    background:#273549;
 }
 
 /* ===== FOOTER ===== */
 footer{
     background:#0f172a;
     text-align:center;
-    padding:18px;
-    font-size:14px;
+    padding:20px;
     margin-top:50px;
-    border-top:1px solid #1f2937;
     color:#9ca3af;
 }
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:768px){
-    .hero-content h1{
-        font-size:38px;
-    }
-    header{
-        flex-direction:column;
-    }
-    nav{
-        margin-top:10px;
-    }
+
+header{
+    flex-direction:column;
 }
+
+.hero-content h1{
+    font-size:42px;
+}
+
+.hero-content h2{
+    font-size:22px;
+}
+
+}
+
 </style>
 </head>
 
@@ -245,23 +239,35 @@ footer{
     <nav>
         <a href="index.php">Home</a>
         <a href="about.php">About</a>
-        <a href="services.php">Events</a>
+        <a href="upcoming_events.php">Events</a>
         <a href="contact.php">Contact</a>
         <a href="login.php" class="login-btn">Login</a>
     </nav>
 </header>
 
+<!-- HERO SECTION -->
 <section class="hero">
     <div class="hero-content">
-        <h1>Plan. Celebrate. Experience.</h1>
-        <p>Your one-stop platform for college, family, birthday & seminar events.</p>
-        <a href="services.php" class="btn">Explore Events</a>
-        <a href="upcoming_events.php" class="btn">Live Events</a>
+
+        <h1 style="color:lightblue">EventEase</h1>
+
+        <p><b>
+            All-in-one platform to organize and experience events 
+            from college fests to family celebrations with ease</b>
+        </p>
+
+        <div class="hero-buttons">
+            <a href="services.php" class="btn primary"> Explore Services
+            <a href="upcoming_events.php" class="btn primary">Register for Events </a>
+        </div>
+
     </div>
 </section>
 
+<!-- CATEGORIES -->
 <section class="categories">
     <h2>Our Event Categories</h2>
+
     <div class="card-container">
 
         <div class="category-card">
@@ -273,50 +279,52 @@ footer{
         <div class="category-card">
             <i class="fas fa-users"></i>
             <h3>Family Events</h3>
-            <p>Anniversaries, reunions and traditional celebrations.</p>
+            <p>Anniversaries and family celebrations.</p>
         </div>
 
         <div class="category-card">
             <i class="fas fa-birthday-cake"></i>
             <h3>Birthday Parties</h3>
-            <p>Themed decorations and surprise birthday planning.</p>
+            <p>Memorable birthday celebrations.</p>
         </div>
 
         <div class="category-card">
             <i class="fas fa-microphone"></i>
-            <h3>Seminars & Conferences</h3>
-            <p>Workshops, talks and corporate meetings.</p>
+            <h3>Seminars</h3>
+            <p>Workshops and conferences.</p>
         </div>
 
     </div>
 </section>
 
+<!-- FEATURES -->
 <section class="features">
-    <h2>Why Choose EventEase?</h2>
+    <h2>Why Choose EventEase?</h2><br><br>
+
     <div class="feature-grid">
 
         <div class="feature-card">
             <i class="fas fa-calendar-check"></i>
-            <h4>Easy Event Booking</h4>
-            <p>Book and manage events quickly and smoothly.</p>
+            <h4>Easy Booking</h4>
+            <p>Quick and simple event management.</p>
         </div>
 
         <div class="feature-card">
             <i class="fas fa-lightbulb"></i>
-            <h4>Creative Planning</h4>
-            <p>Unique themes and professional event setups.</p>
+            <h4>Creative Ideas</h4>
+            <p>Unique themes and planning.</p>
         </div>
 
         <div class="feature-card">
             <i class="fas fa-rupee-sign"></i>
-            <h4>Transparent Pricing</h4>
-            <p>No hidden charges with clear cost breakdown.</p>
+            <h4>Clear Pricing</h4>
+            <p>No hidden charges.</p>
         </div>
 
         <div class="feature-card">
             <i class="fas fa-headset"></i>
-            <h4>Dedicated Support</h4>
-            <p>24/7 assistance for smooth coordination.</p>
+            <h4>Support</h4>
+            <p>24/7 assistance.</p>
         </div>
 
     </div>

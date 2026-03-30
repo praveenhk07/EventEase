@@ -5,271 +5,259 @@ require "db_connect.php";
 $event_id = $_GET['id'] ?? 1;
 
 /* ===== FETCH EVENT DETAILS ===== */
+// Note: Using prepared statements is safer, but keeping your logic flow for consistency
 $sql = "SELECT * FROM upcoming_events WHERE id='$event_id'";
 $result = $conn->query($sql);
 
-if($result->num_rows > 0){
-$row = $result->fetch_assoc();
-
-$title = $row['title'];
-$description = $row['description'];
-$amount = $row['price'];
-
-}else{
-
-$title="Event Not Found";
-$description="No description available";
-$amount="0";
-
+if($result && $result->num_rows > 0){
+    $row = $result->fetch_assoc();
+    $title = $row['title'];
+    $description = $row['description'];
+    $amount = $row['price'];
+} else {
+    $title = "Event Not Found";
+    $description = "No description available at the moment. Please check back later.";
+    $amount = "0";
 }
 
 /* ===== HANDLE REGISTRATION ===== */
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $name = $_POST['name'];
+    $mobile = $_POST['mobile'];
+    $email = $_POST['email'];
+    $dob = $_POST['dob'];
+    $tshirt = $_POST['tshirt'];
 
-if($_SERVER["REQUEST_METHOD"]=="POST"){
+    $insert = "INSERT INTO event_registration 
+               (event_id, event_title, name, mobile, email, dob, tshirt_size, amount) 
+               VALUES 
+               ('$event_id', '$title', '$name', '$mobile', '$email', '$dob', '$tshirt', '$amount')";
 
-$name=$_POST['name'];
-$mobile=$_POST['mobile'];
-$email=$_POST['email'];
-$dob=$_POST['dob'];
-$tshirt=$_POST['tshirt'];
-
-$insert="INSERT INTO event_registration
-(event_id,event_title,name,mobile,email,dob,tshirt_size,amount)
-VALUES
-('$event_id','$title','$name','$mobile','$email','$dob','$tshirt','$amount')";
-
-if($conn->query($insert)==TRUE){
-
-$reg_id=$conn->insert_id;
-
-/* REDIRECT TO TICKET PAGE */
-
-header("Location: ticket.php?id=".$reg_id);
-exit();
-
-}else{
-
-echo "Error: ".$conn->error;
-
+    if($conn->query($insert) == TRUE){
+        $reg_id = $conn->insert_id;
+        header("Location: ticket.php?id=".$reg_id);
+        exit();
+    } else {
+        echo "Error: " . $conn->error;
+    }
 }
-
-}
-
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <title><?php echo $title; ?> - Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<title>Event Registration</title>
+    <style>
+        body {
+            background: linear-gradient(135deg,#0f172a,#1e293b);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        .main-container {
+            max-width: 1200px;
+            margin: auto;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
 
-<style>
+        .card-box {
+            background: #1e293b;
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            height: 100%;
+            border: 1px solid #334155;
+        }
 
-body{
-background: linear-gradient(135deg,#0f172a,#1e293b);
-font-family:'Segoe UI',sans-serif;
-color:white;
-}
+        /* Large Text for Event Info */
+        .event-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #6366f1, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-.main-container{
-max-width:1100px;
-margin:auto;
-margin-top:60px;
-margin-bottom:60px;
-}
+        .event-description {
+            font-size: 22px; /* Increased size */
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
 
-.card-box{
-background:#1e293b;
-padding:40px;
-border-radius:20px;
-box-shadow:0 10px 40px rgba(0,0,0,0.5);
-}
+        .info-list {
+            margin-top: 20px;
+        }
 
-h2{
-font-weight:700;
-margin-bottom:25px;
-}
+        .info-point {
+            margin-bottom: 15px;
+            color: #f8fafc;
+            font-size: 20px; /* Increased size */
+            display: flex;
+            align-items: center;
+        }
 
-p{
-color:#cbd5e1;
-line-height:1.7;
-}
+        .info-point span {
+            color: #22c55e;
+            margin-right: 15px;
+            font-size: 24px;
+        }
 
-.info-point{
-margin-bottom:8px;
-color:#94a3b8;
-}
+        /* Form Styles */
+        .form-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
 
-.form-label{
-font-weight:600;
-margin-top:20px;
-margin-bottom:8px;
-font-size:16px;
-}
+        .form-label {
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #94a3b8;
+        }
 
-.custom-input,.custom-select{
-height:70px;
-font-size:18px;
-padding:18px;
-border-radius:12px;
-background:#0f172a;
-border:1px solid #334155;
-color:white;
-}
+        .custom-input, .custom-select {
+            height: 60px;
+            font-size: 17px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: #0f172a !important;
+            border: 1px solid #334155;
+            color: white !important;
+        }
 
-.custom-input::placeholder{
-font-size:16px;
-opacity:0.85;
-}
+        .custom-input:focus, .custom-select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99,102,241,0.3);
+        }
 
-.custom-input:focus,.custom-select:focus{
-border-color:#6366f1;
-box-shadow:0 0 12px rgba(99,102,241,0.4);
-background:#0f172a;
-color:white;
-}
+        .payment-box {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 30px;
+            border: 2px dashed #334155;
+            text-align: center;
+        }
 
-.payment-box{
-background:#0f172a;
-padding:20px;
-border-radius:12px;
-margin-top:25px;
-border:1px solid #334155;
-}
+        .price-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
 
-.price{
-font-size:22px;
-font-weight:700;
-color:#38bdf8;
-}
+        .price {
+            font-size: 36px;
+            font-weight: 800;
+            color: #38bdf8;
+        }
 
-.btn-register{
-height:65px;
-font-size:18px;
-border-radius:12px;
-background:#6366f1;
-border:none;
-font-weight:600;
-margin-top:30px;
-}
+        .btn-register {
+            height: 65px;
+            font-size: 20px;
+            border-radius: 12px;
+            background: #6366f1;
+            border: none;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: transform 0.2s, background 0.2s;
+        }
 
-.btn-register:hover{
-background:#4f46e5;
-}
+        .btn-register:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
 
-</style>
-
+    </style>
 </head>
-
 <body>
 
 <div class="container main-container">
+    <div class="row g-5">
+        
+        <div class="col-lg-6">
+            <div class="card-box">
+                <h1 class="event-title"><?php echo $title; ?></h1>
+                
+                <div class="event-description">
+                    <?php echo $description; ?>
+                </div>
 
-<div class="row g-4">
+                <div class="info-list">
+                    <div class="info-point"><span>✔</span> Participation Certificate</div>
+                    <div class="info-point"><span>✔</span> Event Kit & Goodies</div>
+                    <div class="info-point"><span>✔</span> Safety & Medical Support</div>
+                    <div class="info-point"><span>✔</span> Professional Management</div>
+                </div>
 
-<!-- EVENT INFO -->
+                <div class="payment-box d-none d-lg-block">
+                    <div class="price-label">Registration Fee</div>
+                    <div class="price">₹ <?php echo $amount; ?></div>
+                </div>
+            </div>
+        </div>
 
-<div class="col-md-6">
+        <div class="col-lg-6">
+            <div class="card-box">
+                <h2 class="form-title">Register Now</h2>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control custom-input" placeholder="e.g. John Doe" required>
+                    </div>
 
-<div class="card-box">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="tel" name="mobile" class="form-control custom-input" placeholder="10-digit number" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-control custom-input" placeholder="name@example.com" required>
+                        </div>
+                    </div>
 
-<h2><?php echo $title; ?></h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" name="dob" class="form-control custom-input" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">T-Shirt Size</label>
+                            <select name="tshirt" class="form-select custom-select" required>
+                                <option value="">Select Size</option>
+                                <option value="S">Small (S)</option>
+                                <option value="M">Medium (M)</option>
+                                <option value="L">Large (L)</option>
+                                <option value="XL">Extra Large (XL)</option>
+                            </select>
+                        </div>
+                    </div>
 
-<p>
-<?php echo $description; ?>
-</p>
+                    <div class="payment-box d-lg-none">
+                        <div class="price-label">Registration Fee</div>
+                        <div class="price">₹ <?php echo $amount; ?></div>
+                    </div>
 
-<div class="info-point">✔ Participation Certificate</div>
-<div class="info-point">✔ Event Kit</div>
-<div class="info-point">✔ Safety Support</div>
-<div class="info-point">✔ Professional Management</div>
+                    <button type="submit" class="btn btn-register btn-primary w-100">
+                        Pay & Confirm Registration
+                    </button>
+                </form>
+            </div>
+        </div>
 
-</div>
-
-</div>
-
-<!-- REGISTRATION FORM -->
-
-<div class="col-md-6">
-
-<div class="card-box">
-
-<h2>Register Now</h2>
-
-<form method="POST">
-
-<label class="form-label">Full Name</label>
-
-<input type="text"
-name="name"
-class="form-control custom-input"
-placeholder="Enter your full name"
-required>
-
-
-<label class="form-label">Mobile Number</label>
-
-<input type="tel"
-name="mobile"
-class="form-control custom-input"
-placeholder="Enter your mobile number"
-required>
-
-
-<label class="form-label">Email Address</label>
-
-<input type="email"
-name="email"
-class="form-control custom-input"
-placeholder="Enter your email address"
-required>
-
-
-<label class="form-label">Date of Birth</label>
-
-<input type="date"
-name="dob"
-class="form-control custom-input"
-required>
-
-
-<label class="form-label">T-Shirt Size</label>
-
-<select name="tshirt" class="form-select custom-select" required>
-
-<option value="">Select your size</option>
-<option value="S">Small (S)</option>
-<option value="M">Medium (M)</option>
-<option value="L">Large (L)</option>
-
-</select>
-
-
-<div class="payment-box">
-
-<div>Registration Fee</div>
-
-<div class="price">₹ <?php echo $amount; ?></div>
-
-</div>
-
-
-<button type="submit" class="btn btn-register w-100">
-
-Pay & Confirm Registration
-
-</button>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
+    </div>
 </div>
 
 </body>

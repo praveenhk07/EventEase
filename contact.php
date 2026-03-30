@@ -43,7 +43,7 @@ nav a{
     color:#cbd5e1;
     text-decoration:none;
     margin-left:25px;
-    font-size:14px;
+    font-size:21px;
     transition:0.3s;
 }
 
@@ -87,7 +87,7 @@ main{
 }
 
 .contact-info p{
-    font-size:15px;
+    font-size:20px;
     line-height:1.8;
     color:#cbd5e1;
     margin-bottom:25px;
@@ -95,7 +95,7 @@ main{
 
 .info-box{
     margin-bottom:15px;
-    font-size:15px;
+    font-size:21px;
 }
 
 /* ADDRESS */
@@ -103,7 +103,7 @@ main{
     margin-top:30px;
     padding-top:20px;
     border-top:1px solid #374151;
-    font-size:14px;
+    font-size:18px;
     line-height:1.7;
     color:#9ca3af;
 }
@@ -117,7 +117,7 @@ form{
 }
 
 label{
-    font-size:14px;
+    font-size:21px;
     color:#cbd5e1;
 }
 
@@ -129,7 +129,7 @@ input, textarea{
     border:1px solid #374151;
     border-radius:8px;
     color:#fff;
-    font-size:15px;
+    font-size:21px;
 }
 
 input:focus, textarea:focus{
@@ -148,7 +148,7 @@ button{
     padding:14px;
     border:none;
     border-radius:8px;
-    font-size:15px;
+    font-size:21px;
     font-weight:500;
     cursor:pointer;
     transition:0.3s;

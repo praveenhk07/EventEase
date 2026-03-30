@@ -83,7 +83,7 @@ nav a:hover {
 
 .section h1 {
     text-align:center;
-    font-size:32px;
+    font-size:70px;
     margin-bottom:50px;
     color:#3b82f6;
 }
@@ -127,7 +127,7 @@ nav a:hover {
 }
 
 .card p {
-    font-size:14px;
+    font-size:21px;
     color:#cbd5e1;
     text-align:center;
 }
